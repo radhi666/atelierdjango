@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 
@@ -44,3 +45,8 @@ def patient_detail(request, patient_id):
     patient = get_object_or_404(Patient, pk=patient_id)
     context = {"patient": patient}
     return render(request, "AccountApp/patient_detail.html", context)
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> 651d3001da0c3daf227e283cba7504ceb700be1b

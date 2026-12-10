@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.shortcuts import get_object_or_404, render
 
 from .models import Appointment
@@ -18,3 +19,8 @@ def appointment_detail(request, appointment_id):
     )
     context = {"appointment": appointment}
     return render(request, "AppointmentApp/appointment_detail.html", context)
+=======
+from django.shortcuts import render
+
+# Create your views here.
+>>>>>>> 651d3001da0c3daf227e283cba7504ceb700be1b

@@ -1,0 +1,11 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Accueil | CabinetPlus{% endblock %}
+{% block content %}
+<h2>Bienvenue dans CabinetPlus</h2>
+<p>Gestion des médecins, des patients et des rendez-vous.</p>
+<ul>
+    <li>Nombre de médecins : {{ doctors_count }}</li>
+    <li>Nombre de patients : {{ patients_count }}</li>
+    <li>Nombre de spécialités : {{ specialties_count }}</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<h2>Liste des rendez-vous</h2>
+{% for appointment in appointments_list %}
+    <article>
+        <p><a href="{% url 'appointments:appointment_detail' appointment.id %}">
+            Rendez-vous #{{ appointment.id }}
+        </a></p>
+        <p>Patient : {{ appointment.patient }}</p>
+        <p>Médecin : {{ appointment.doctor }}</p>
+        <p>Date : {{ appointment.appointment_date|date:"d/m/Y H:i" }}</p>
+        <p>Statut : {{ appointment.get_status_display }}</p>
+    </article>
+{% empty %}
+    <p>Aucun rendez-vous disponible.</p>
+{% endfor %}
+{% endblock %}

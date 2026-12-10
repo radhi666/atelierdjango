@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CabinetPlus{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'AccountApp/css/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>CabinetPlus</h1>
+    <nav>
+        <a href="{% url 'accounts:index' %}">Accueil</a>
+        <a href="{% url 'accounts:doctor_list' %}">Médecins</a>
+        <a href="{% url 'accounts:patient_list' %}">Patients</a>
+        <a href="{% url 'appointments:appointment_list' %}">Rendez-vous</a>
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+<footer><p>Application CabinetPlus – Django</p></footer>
+</body>
+</html>

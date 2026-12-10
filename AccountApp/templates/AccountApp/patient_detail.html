@@ -1,0 +1,11 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Détail patient{% endblock %}
+{% block content %}
+<h2>Détails du patient</h2>
+<p>Nom : {{ patient.get_full_name|default:patient.username }}</p>
+<p>Email : {{ patient.email|default:"Non renseigné" }}</p>
+<p>Téléphone : {{ patient.phone }}</p>
+<p>CIN : {{ patient.national_id }}</p>
+<p>Date de naissance : {{ patient.birth_date|date:"d/m/Y" }}</p>
+<a href="{% url 'accounts:patient_list' %}">Retour</a>
+{% endblock %}

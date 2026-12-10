@@ -1,0 +1,15 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Détail rendez-vous{% endblock %}
+{% block content %}
+<h2>Détails du rendez-vous #{{ appointment.id }}</h2>
+<p>Patient : {{ appointment.patient }}</p>
+<p>Médecin : {{ appointment.doctor }}</p>
+<p>Motif : {{ appointment.reason }}</p>
+<p>Date : {{ appointment.appointment_date|date:"d/m/Y H:i" }}</p>
+<p>Durée : {{ appointment.duration_minutes }} minutes</p>
+<p>Statut : {{ appointment.get_status_display }}</p>
+{% if appointment.prescription %}
+<p><a href="{{ appointment.prescription.url }}">Voir l'ordonnance PDF</a></p>
+{% endif %}
+<a href="{% url 'appointments:appointment_list' %}">Retour</a>
+{% endblock %}

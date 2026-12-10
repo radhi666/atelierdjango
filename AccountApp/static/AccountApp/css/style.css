@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 0; color: #243247; background: #f5f7fa; }
+header { background: #173b63; color: white; padding: 18px 5%; }
+header h1 { margin: 0 0 12px; }
+nav a { color: white; margin-right: 18px; text-decoration: none; }
+main { max-width: 900px; margin: 30px auto; padding: 24px; background: white; border-radius: 8px; }
+a { color: #1769aa; }
+article { border-bottom: 1px solid #ddd; padding: 12px 0; }
+footer { text-align: center; color: #667; padding: 20px; }

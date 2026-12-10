@@ -1,0 +1,18 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Détail médecin{% endblock %}
+{% block content %}
+<h2>Détails du médecin</h2>
+<p>Nom : {{ doctor.get_full_name|default:doctor.username }}</p>
+<p>Email : {{ doctor.email|default:"Non renseigné" }}</p>
+<p>Téléphone : {{ doctor.phone }}</p>
+<p>Numéro de licence : {{ doctor.license_number }}</p>
+<h3>Spécialités</h3>
+<ul>
+{% for specialty in doctor.specialties.all %}
+    <li>{{ specialty.name|capfirst }}</li>
+{% empty %}
+    <li>Aucune spécialité.</li>
+{% endfor %}
+</ul>
+<a href="{% url 'accounts:doctor_list' %}">Retour</a>
+{% endblock %}

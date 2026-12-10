@@ -1,0 +1,18 @@
+{% extends "AccountApp/base.html" %}
+{% block title %}Liste des médecins{% endblock %}
+{% block content %}
+<h2>Liste des médecins</h2>
+{% if doctors_list %}
+<ul>
+    {% for doctor in doctors_list %}
+    <li><a href="{% url 'accounts:doctor_detail' doctor.id %}">
+        {{ doctor.get_full_name|default:doctor.username }}
+    </a></li>
+    {% empty %}
+    <li>Aucun médecin disponible.</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Aucun médecin disponible.</p>
+{% endif %}
+{% endblock %}
